@@ -35,24 +35,46 @@ a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.skip{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;background:var(--ink);color:var(--bg);font-weight:800}
+.skip:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;margin:0;padding:12px 18px;overflow:visible;clip:auto;clip-path:none;white-space:normal;z-index:200;border-radius:12px}
 
-/* Nav */
-.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.brand{font-weight:900;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:40px}
-.brand .dot{width:26px;height:26px;border-radius:8px;background:var(--hero-bg);color:var(--lime);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600}
-.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.93rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
-.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+/* Fixed header nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.02rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;flex:none}
+.brand .dot{width:28px;height:28px;border-radius:8px;background:var(--hero-bg);color:var(--lime);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600}
+.main-nav{display:flex;gap:0;flex-wrap:nowrap;margin-left:auto;align-items:center}
+.main-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;padding:10px 8px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.main-nav a:hover{color:var(--ink);background:var(--surface2)}
+.main-nav a[aria-current="page"]{color:var(--ink);background:var(--surface2);box-shadow:inset 0 -3px 0 var(--lime)}
+.burger{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);
   font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;min-height:48px}
 .btn:hover{filter:brightness(1.08)}
 .btn.lime{background:var(--lime);color:var(--lime-ink)}
 .btn.ghost{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
 .btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
-.btn.small{padding:9px 16px;min-height:42px;font-size:.92rem}
+.btn.outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:9px 16px;min-height:44px;font-size:.92rem}
+.nav-cta{flex:none}
 
-/* Hero */
+/* Pages */
+.page{display:none}
+.page.active{display:block}
+.page-hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.32;
+  -webkit-mask-image:radial-gradient(ellipse 90% 90% at 80% 0%,#000 25%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 90% at 80% 0%,#000 25%,transparent 75%)}
+.page-hero-in{position:relative;padding-top:56px;padding-bottom:52px}
+.page-hero-in h1{max-width:16em}
+.page-hero h1{font-size:clamp(2.1rem,5vw,3.5rem)}
+.crumbs{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--hero-muted);margin:0 0 16px}
+.crumbs a{color:var(--lime);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+
+/* Hero (home) */
 .hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;
   background:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
@@ -72,16 +94,27 @@ h1 .hl{color:var(--lime)}
 .ticket{background:#101a2e;border:1px solid var(--hero-line);border-radius:var(--radius);padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
 .ticket h2{font-size:.82rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 16px;font-weight:600}
 .ticket .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed var(--hero-line);font-size:.95rem}
-.ticket .row:first-of-type{border-top:none}
+.ticket .row a{color:var(--hero-ink);text-decoration:none}
+.ticket .row a:hover{color:var(--lime);text-decoration:underline}
 .ticket .row b{color:var(--lime);font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
 .ticket p{color:var(--hero-muted);font-size:.88rem;margin:16px 0 0}
 
 /* Sections */
-section{padding:76px 0}
-.sec-head{max-width:46em;margin-bottom:40px}
+section{padding:64px 0}
+section.tight{padding-top:0}
+.sec-head{max-width:46em;margin-bottom:36px}
 .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px;font-weight:900}
 .sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
 .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+
+/* Overview link cards (home) */
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ov-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:44px}
+.ov-card:hover{border-color:var(--accent)}
+.ov-card .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.ov-card h3{margin:0;font-size:1.22rem;letter-spacing:-.015em}
+.ov-card p{margin:0;color:var(--muted);font-size:.95rem}
+.ov-card .go{margin-top:auto;padding-top:10px;font-weight:800;color:var(--accent)}
 
 /* Demo panels */
 .demo{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;margin-bottom:28px}
@@ -89,23 +122,21 @@ section{padding:76px 0}
 .demo-head h3{margin:0;font-size:1.35rem;letter-spacing:-.015em}
 .demo-head p{color:var(--muted);margin:6px 0 0;max-width:38em}
 .seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-.seg button{border:none;background:transparent;color:var(--muted);font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px}
+.seg button{border:none;background:transparent;color:var(--muted);font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:44px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
 .browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:#14213a}
 .browser-bar{display:flex;align-items:center;gap:7px;background:#e8edf4;padding:10px 14px;border-bottom:1px solid #d3dbe7}
 .browser-bar i{width:11px;height:11px;border-radius:50%;background:#c3cede;display:block}
-.browser-bar span{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:#5a6a84;margin-left:8px}
+.browser-bar span{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:#5a6a84;margin-left:8px;overflow-wrap:anywhere}
 .browser-body{padding:26px}
 .browser-body h4{margin:0 0 4px;font-size:1.15rem}
 .browser-body .sub{margin:0 0 20px;font-size:.9rem}
-/* broken state (intentional, labelled) */
 .broken .sub{color:#a8b4c6}
 .broken input{width:100%;padding:8px 10px;border:1px solid #dbe2ec;border-radius:6px;margin-bottom:12px;color:#8b98ad;background:#fbfcfe;font-size:.9rem;min-height:34px}
 .broken input::placeholder{color:#b3bfd1}
 .broken .fake-btn{display:inline-block;background:#c9d6ea;color:#eef3fb;padding:6px 14px;border-radius:6px;font-size:.85rem;cursor:pointer}
 .broken .fine{color:#b3bfd1;font-size:.75rem;margin-top:14px}
-/* fixed state */
 .fixed .sub{color:#3d4d68}
 .fixed label{display:block;font-weight:700;font-size:.9rem;margin:0 0 6px}
 .fixed input{width:100%;padding:12px 14px;border:2px solid #5a6a84;border-radius:10px;margin-bottom:16px;font-size:1rem;color:#14213a;background:#fff;min-height:48px}
@@ -135,6 +166,7 @@ section{padding:76px 0}
 
 /* Offer cards */
 .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offers.two{grid-template-columns:1fr 1fr}
 .offer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
 .offer.featured{border:2px solid var(--accent)}
 .offer .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
@@ -148,6 +180,15 @@ section{padding:76px 0}
 .offer .btn{margin-top:auto;align-self:flex-start}
 .subhead{font-size:1.3rem;letter-spacing:-.015em;margin:52px 0 6px;font-weight:900}
 .subhead + p{color:var(--muted);margin:0 0 24px;max-width:44em}
+
+/* Pricing list */
+.price-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.price-row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:16px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
+.price-row:first-child{border-top:none}
+.price-row h3{margin:0 0 4px;font-size:1.08rem}
+.price-row p{margin:0;color:var(--muted);font-size:.92rem}
+.price-row .amt{font-weight:900;font-size:1.15rem;white-space:nowrap}
+.price-row .amt span{font-size:.85rem;color:var(--muted);font-weight:600}
 
 /* Calculator */
 .calc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:var(--hero-bg);color:var(--hero-ink);border-radius:calc(var(--radius) + 6px);padding:36px}
@@ -189,6 +230,9 @@ section{padding:76px 0}
 .provides small{display:block;color:var(--muted)}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .stack span{font-family:"IBM Plex Mono",monospace;font-size:.82rem;background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600}
+.cta-band{background:var(--hero-bg);color:var(--hero-ink);border-radius:calc(var(--radius) + 6px);padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:36px}
+.cta-band h3{margin:0 0 6px;font-size:1.5rem;letter-spacing:-.02em}
+.cta-band p{margin:0;color:var(--hero-muted);max-width:34em}
 
 /* FAQ */
 .faq{display:grid;gap:12px;max-width:860px}
@@ -208,53 +252,84 @@ form.panel{display:grid;gap:16px}
 .summary-box pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.65;background:#101a2e;border:1px solid var(--hero-line);border-radius:12px;padding:18px;margin:0 0 18px;min-height:180px}
 .copy-status{font-size:.9rem;color:var(--lime);min-height:1.4em;margin:10px 0 0}
 
-footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:44px 0 48px;color:var(--muted);font-size:.92rem;margin-top:8px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-bottom:32px}
+.foot-grid h3{color:var(--ink);font-size:.95rem;margin:0 0 12px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot-grid a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 0}
+.foot-grid a:hover{color:var(--ink);text-decoration:underline}
+.foot-grid a[aria-current="page"]{color:var(--ink);font-weight:800}
+.foot-note{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
 
+@media (max-width:1080px){
+  .main-nav a{padding:10px 8px;font-size:.88rem}
+  .brand span.brand-text{display:none}
+}
 @media (max-width:920px){
   .hero-in{grid-template-columns:1fr;padding-top:52px;padding-bottom:48px}
-  .offers{grid-template-columns:1fr 1fr}
+  .offers,.overview{grid-template-columns:1fr 1fr}
   .demo-grid,.timeline-panel,.cols,.intake,.calc{grid-template-columns:1fr}
   .speed-metrics{grid-template-columns:1fr 1fr}
   .summary-box{position:static}
-  section{padding:56px 0}
+  section{padding:48px 0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  /* Hamburger menu */
+  .burger{display:inline-flex;align-items:center;gap:8px}
+  .nav-cta{display:none}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;
+    background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px 16px;box-shadow:var(--shadow);margin:0}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:12px 14px;font-size:1rem;border-radius:12px}
+  .main-nav a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--lime)}
+  .nav-in{position:relative}
 }
 @media (max-width:560px){
-  .offers{grid-template-columns:1fr}
+  .offers,.offers.two,.overview{grid-template-columns:1fr}
   .hero-points{grid-template-columns:1fr}
-  .demo,.calc{padding:22px}
-  .nav nav a{padding:10px 8px}
-  .nav .btn{display:none}
+  .demo,.calc,.cta-band{padding:22px}
+  .price-row{grid-template-columns:1fr;gap:8px}
+  .price-row .btn{justify-self:start}
+  .foot-grid{grid-template-columns:1fr}
+  .brand span.brand-text{display:inline}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true">&lt;/&gt;</span> White-label dev partner</a>
-    <nav aria-label="Page sections">
-      <a href="#demos">Demos</a>
-      <a href="#sprints">Sprints &amp; pricing</a>
-      <a href="#process">Process</a>
-      <a href="#faq">FAQ</a>
+    <a class="brand" href="#/home" data-route-link="home"><span class="dot" aria-hidden="true">&lt;/&gt;</span><span class="brand-text">White-label dev partner</span></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰ Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#/home" data-route-link="home">Home</a>
+      <a href="#/sprints" data-route-link="sprints">Sprints</a>
+      <a href="#/overflow" data-route-link="overflow">Overflow Dev</a>
+      <a href="#/care-plans" data-route-link="care-plans">Care Plans</a>
+      <a href="#/ai-automation" data-route-link="ai-automation">AI Automation</a>
+      <a href="#/examples" data-route-link="examples">Examples</a>
+      <a href="#/pricing" data-route-link="pricing">Pricing</a>
+      <a href="#/faq" data-route-link="faq">FAQ</a>
+      <a href="#/contact" data-route-link="contact">Contact</a>
     </nav>
-    <a class="btn small" href="#intake">Start a sprint</a>
+    <a class="btn small nav-cta" href="#/contact">Start a sprint</a>
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 
-  <!-- HERO -->
+<!-- ============ HOME ============ -->
+<div class="page" data-page="home">
   <div class="hero">
     <div class="wrap hero-in">
       <div>
         <p class="eyebrow">For web &amp; marketing agencies</p>
-        <h1>Extra dev capacity, <span class="hl">without another hire.</span></h1>
+        <h1 tabindex="-1" data-page-heading>Extra dev capacity, <span class="hl">without another hire.</span></h1>
         <p class="lede">Your clients see <strong>your agency</strong>. I do the development work behind the scenes — accessibility fixes, speed work, broken forms, overflow React builds, and white-label care plans you mark up. <strong>Fixed scope, fixed price, fast turnaround.</strong></p>
         <div class="hero-ctas">
-          <a class="btn lime" href="#intake">Book a sprint</a>
-          <a class="btn ghost" href="#demos">See the before / afters</a>
+          <a class="btn lime" href="#/contact">Book a sprint</a>
+          <a class="btn ghost" href="#/examples">See the before / afters</a>
         </div>
         <ul class="hero-points">
           <li><span class="tick" aria-hidden="true">✓</span> You keep the client relationship</li>
@@ -265,26 +340,308 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       </div>
       <div class="ticket" aria-label="Sprint menu at a glance">
         <h2>The menu, at a glance</h2>
-        <div class="row"><span>Accessibility fix sprint</span><b>$750–$1,500</b></div>
-        <div class="row"><span>Speed sprint</span><b>$750 fixed</b></div>
-        <div class="row"><span>Forms &amp; booking repair</span><b>$500–$1,000</b></div>
-        <div class="row"><span>Overflow React / Next.js</span><b>$75–$150/hr</b></div>
-        <div class="row"><span>White-label care plan</span><b>$79/mo per site</b></div>
+        <div class="row"><a href="#/sprints">Accessibility fix sprint</a><b>$750–$1,500</b></div>
+        <div class="row"><a href="#/sprints">Speed sprint</a><b>$750 fixed</b></div>
+        <div class="row"><a href="#/sprints">Forms &amp; booking repair</a><b>$500–$1,000</b></div>
+        <div class="row"><a href="#/overflow">Overflow React / Next.js</a><b>$75–$150/hr</b></div>
+        <div class="row"><a href="#/care-plans">White-label care plan</a><b>$79/mo per site</b></div>
         <p>Most sprints land in 5–7 days. You quote your client whatever margin you like — my price to you doesn't move.</p>
       </div>
     </div>
   </div>
 
-  <!-- DEMOS -->
-  <section id="demos">
+  <section>
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">Try it yourself</p>
-        <h2>What your clients actually get</h2>
-        <p>Two interactive examples of the work — flip them, drag them, tab through them. Both are labelled examples, not client results.</p>
+        <p class="kicker">Pick a page</p>
+        <h2>Everything on the menu</h2>
+        <p>Each service has its own page with scope, pricing, and how it runs — jump straight to the one your client needs.</p>
       </div>
+      <div class="overview">
+        <a class="ov-card" href="#/sprints"><span class="tag">Fixed price · 5–7 days</span><h3>Fix sprints</h3><p>Accessibility, speed, and forms &amp; booking repair — scoped, priced, and documented before/after.</p><span class="go">Explore sprints →</span></a>
+        <a class="ov-card" href="#/overflow"><span class="tag">Overflow capacity</span><h3>React / Next.js dev</h3><p>Features, pages, and fixes in your repo and your conventions, in 10-hour minimum blocks.</p><span class="go">Book overflow →</span></a>
+        <a class="ov-card" href="#/care-plans"><span class="tag">Recurring margin</span><h3>White-label care plans</h3><p>Updates, backups, checks, and branded monthly reports at $79/mo per site. You set the client price.</p><span class="go">See the margin →</span></a>
+        <a class="ov-card" href="#/ai-automation"><span class="tag">For your clients too</span><h3>AI automation</h3><p>Audits, workflow builds, and care retainers you can sell when clients ask for AI follow-up.</p><span class="go">Explore AI →</span></a>
+        <a class="ov-card" href="#/examples"><span class="tag">Try it yourself</span><h3>Examples</h3><p>Interactive before/afters: flip the accessibility form, drag the speed slider, tab through both.</p><span class="go">Try the demos →</span></a>
+        <a class="ov-card" href="#/pricing"><span class="tag">No surprises</span><h3>Pricing</h3><p>Every price on one page. Anything outside fixed scope is quoted separately before it starts.</p><span class="go">See all pricing →</span></a>
+      </div>
+    </div>
+  </section>
 
-      <!-- Accessibility demo -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Working together</p>
+        <h2>Simple for you, invisible to your client</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>The process</h3>
+          <ol class="steps">
+            <li><div><b>Send the site and the problem</b><span>URL, what's wrong (or what your client asked for), and your deadline. The <a href="#/contact">intake form</a> takes two minutes.</span></div></li>
+            <li><div><b>Fixed quote within one business day</b><span>Scope and price in writing. You add your margin and quote your client — my number doesn't change.</span></div></li>
+            <li><div><b>Sprint runs behind the scenes</b><span>Daily progress notes in plain English, ready to forward. Your client hears from you, not me.</span></div></li>
+            <li><div><b>Handover with proof</b><span>Before/after checklist or measurements, under your brand, plus anything your team needs to maintain it.</span></div></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>White-label, properly</h3>
+          <ul class="provides">
+            <li><div>Your brand on everything<small>Deliverables carry your agency's name, from first email to final report.</small></div></li>
+            <li><div>No direct client contact<small>I never contact your client directly — all communication runs through you.</small></div></li>
+            <li><div>No poaching, in writing<small>No side deals, agreed before the first sprint starts.</small></div></li>
+            <li><div>You own the margin<small>Quote your client whatever your market bears; my price to you doesn't move.</small></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack" aria-label="Technology stack">
+        <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Stripe</span><span>Jest + Testing Library</span><span>GitHub Actions CI</span><span>WCAG 2.2 AA</span><span>Core Web Vitals</span>
+      </div>
+      <div class="cta-band">
+        <div><h3>Got a site that needs fixing?</h3><p>Send the URL and the problem — you'll get a fixed quote within one business day.</p></div>
+        <a class="btn lime" href="#/contact">Start a sprint</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SPRINTS ============ -->
+<div class="page" data-page="sprints">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / Sprints</p>
+    <p class="eyebrow">Fixed price · 5–7 days</p>
+    <h1 tabindex="-1" data-page-heading>Fix sprints, <span class="hl">priced up front.</span></h1>
+    <p class="lede" style="margin-bottom:0">Pick the sprint, send the site, get it back done under your brand. Anything outside the fixed scope is quoted separately before it starts — no surprise invoices, for you or your client.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="offers">
+        <article class="offer featured">
+          <p class="tag">Most requested</p>
+          <h3>Accessibility fix sprint</h3>
+          <p class="price">$750–$1,500 <span>fixed</span></p>
+          <p class="when">Delivered in 5–7 days</p>
+          <ul>
+            <li>Keyboard navigation through every flow</li>
+            <li>Form labels, focus states, alt text</li>
+            <li>Colour contrast brought to WCAG AA</li>
+            <li>Before/after checklist for your client</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="Accessibility fix sprint">Start this sprint</a>
+        </article>
+        <article class="offer">
+          <p class="tag">Core Web Vitals</p>
+          <h3>Speed sprint</h3>
+          <p class="price">$750 <span>fixed</span></p>
+          <p class="when">Measured before and after</p>
+          <ul>
+            <li>Image, font, and script diet</li>
+            <li>Caching and delivery tuning</li>
+            <li>Core Web Vitals pass, documented</li>
+            <li>Plain-English summary you can forward</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="Speed sprint">Start this sprint</a>
+        </article>
+        <article class="offer">
+          <p class="tag">Lead leaks, plugged</p>
+          <h3>Forms &amp; booking repair</h3>
+          <p class="price">$500–$1,000 <span>fixed</span></p>
+          <p class="when">Scoped per site</p>
+          <ul>
+            <li>Broken forms found and fixed</li>
+            <li>Spam protection that doesn't block buyers</li>
+            <li>Lead routing to email or your CRM</li>
+            <li>Test submissions verified end to end</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="Forms &amp; booking repair">Start this sprint</a>
+        </article>
+      </div>
+      <p style="margin-top:22px;color:var(--muted)">Want to see what the work looks like first? <a href="#/examples">Try the interactive before/afters</a> or check <a href="#/pricing">all pricing on one page</a>.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Example sprint</p>
+        <h2>Five to seven days, start to handover</h2>
+        <p>An example accessibility sprint timeline. Speed and forms sprints follow the same shape — audit, fix, verify, hand over with documentation.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Sprint phases" id="phase-tabs"></div>
+      <div class="timeline-panel" id="phase-panel" role="tabpanel" aria-live="polite"></div>
+      <div class="cta-band">
+        <div><h3>Ready when your client is</h3><p>Quotes come back within one business day of the intake brief.</p></div>
+        <a class="btn lime" href="#/contact">Start a sprint</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ OVERFLOW ============ -->
+<div class="page" data-page="overflow">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / Overflow Dev</p>
+    <p class="eyebrow">Overflow capacity</p>
+    <h1 tabindex="-1" data-page-heading>React / Next.js dev, <span class="hl">in your stack.</span></h1>
+    <p class="lede" style="margin-bottom:0">When the backlog outruns the team, book a block. Work happens in your repo, your branching model, and your review process — it should look like your team wrote it.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="offers two">
+        <article class="offer featured">
+          <p class="tag">Overflow capacity</p>
+          <h3>React / Next.js development</h3>
+          <p class="price">$75–$150<span>/hr</span></p>
+          <p class="when">10-hour minimum blocks</p>
+          <ul>
+            <li>Features, pages, and fixes in your stack</li>
+            <li>Works in your repo, your conventions</li>
+            <li>Tests and CI kept green</li>
+            <li>Daily progress notes you can relay</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="Overflow React / Next.js dev">Book a block</a>
+        </article>
+        <div class="panel">
+          <h3>What you provide</h3>
+          <ul class="provides">
+            <li><div>The site URL and access<small>Repo, CMS, or hosting access — whatever the work needs. Read-only is fine for an audit.</small></div></li>
+            <li><div>Your client's constraints<small>Brand rules, must-keep plugins, launch dates, anything off-limits.</small></div></li>
+            <li><div>One point of contact<small>You approve scope and sign off. No three-way email chains with your client.</small></div></li>
+            <li><div>Your logo and colours<small>So reports go out looking like your agency made them — because as far as your client knows, it did.</small></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack" aria-label="Technology stack">
+        <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Stripe</span><span>Jest + Testing Library</span><span>GitHub Actions CI</span><span>WCAG 2.2 AA</span><span>Core Web Vitals</span>
+      </div>
+      <p style="margin-top:24px;color:var(--muted)">Fixed-scope fix instead? See <a href="#/sprints">sprints</a>. Recurring cover for finished sites? See <a href="#/care-plans">care plans</a>.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CARE PLANS ============ -->
+<div class="page" data-page="care-plans">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / Care Plans</p>
+    <p class="eyebrow">Recurring margin</p>
+    <h1 tabindex="-1" data-page-heading>White-label care plans <span class="hl">you mark up.</span></h1>
+    <p class="lede" style="margin-bottom:0">Hosting-side upkeep per site, reported under your brand. You charge your client your own rate — the difference is recurring profit with none of the maintenance work.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="offers two" style="margin-bottom:28px">
+        <article class="offer featured">
+          <p class="tag">Recurring margin</p>
+          <h3>White-label care plans</h3>
+          <p class="price">$79<span>/mo per site</span></p>
+          <p class="when">You set the client price</p>
+          <ul>
+            <li>Updates, backups, uptime &amp; security checks</li>
+            <li>Small text and photo edits included</li>
+            <li>Monthly report under your brand</li>
+            <li>Your markup is yours — try the calculator below</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="White-label care plans">Add care plans</a>
+        </article>
+        <div class="panel">
+          <h3>What the plan covers</h3>
+          <ul class="provides">
+            <li><div>Updates &amp; backups<small>Kept current and recoverable, checked on schedule.</small></div></li>
+            <li><div>Uptime &amp; security checks<small>Problems surface to you before your client notices.</small></div></li>
+            <li><div>Small edits included<small>Text and photo changes handled without a ticket queue.</small></div></li>
+            <li><div>Branded monthly report<small>Your agency's name on proof the site is looked after.</small></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="calc">
+        <div>
+          <h3>Care-plan margin calculator</h3>
+          <p>Care plans cost you $79/mo per site. Charge your clients what your market bears — the difference is recurring profit with none of the maintenance work.</p>
+          <label for="calc-sites">Client sites on care plans <output id="calc-sites-out">10 sites</output></label>
+          <input type="range" id="calc-sites" aria-label="Client sites on care plans" min="1" max="50" value="10" step="1">
+          <label for="calc-price">What you charge per site <output id="calc-price-out">$199/mo</output></label>
+          <input type="range" id="calc-price" aria-label="What you charge per site" min="99" max="399" value="199" step="10">
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="mono" style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted)">Your monthly margin</div>
+          <div class="big" id="calc-margin">$1,200</div>
+          <div class="row"><span>You bill clients</span><b id="calc-bill">$1,990/mo</b></div>
+          <div class="row"><span>Care plans cost you</span><b id="calc-cost">$790/mo</b></div>
+          <div class="row"><span>Margin per year</span><b id="calc-year">$14,400</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ AI AUTOMATION ============ -->
+<div class="page" data-page="ai-automation">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / AI Automation</p>
+    <p class="eyebrow">For your clients too</p>
+    <h1 tabindex="-1" data-page-heading>AI automation, <span class="hl">still your sale.</span></h1>
+    <p class="lede" style="margin-bottom:0">When a client asks for AI follow-up, intake, or reminders and it's outside your team's wheelhouse, it can still be your sale — delivered behind the scenes under your brand.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
+      <div class="offers">
+        <article class="offer">
+          <p class="tag">Start here</p>
+          <h3>AI automation audit</h3>
+          <p class="price">$750 <span>fixed</span></p>
+          <p class="when">Credited toward implementation</p>
+          <ul>
+            <li>Workflows mapped end to end</li>
+            <li>3 automations ranked by payback</li>
+            <li>Written plan you present as yours</li>
+            <li>Fee credited if they proceed within 30 days</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="AI automation audit">Start with an audit</a>
+        </article>
+        <article class="offer">
+          <p class="tag">Per workflow</p>
+          <h3>Automation builds</h3>
+          <p class="price">$1,500–$5,000</p>
+          <p class="when">Fixed quote per workflow</p>
+          <ul>
+            <li>Lead follow-up and intake</li>
+            <li>Appointment reminders, review requests</li>
+            <li>Reporting that shows the payback</li>
+            <li>AI answers grounded in the client's own info</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="Automation build">Scope a workflow</a>
+        </article>
+        <article class="offer">
+          <p class="tag">Ongoing</p>
+          <h3>Automation care retainer</h3>
+          <p class="price">$500–$1,500<span>/mo</span></p>
+          <p class="when">Monitoring &amp; tuning included</p>
+          <ul>
+            <li>Monitoring so failures surface fast</li>
+            <li>Prompt tuning and small changes</li>
+            <li>Monthly ROI report for your client</li>
+            <li>Scales with the number of workflows</li>
+          </ul>
+          <a class="btn small" href="#/contact" data-service="Automation care retainer">Discuss a retainer</a>
+        </article>
+      </div>
+      <div class="cta-band">
+        <div><h3>Not sure where AI pays back?</h3><p>Start with the audit — the fee is credited toward implementation if your client proceeds within 30 days.</p></div>
+        <a class="btn lime" href="#/contact" data-service="AI automation audit">Start with an audit</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ EXAMPLES ============ -->
+<div class="page" data-page="examples">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / Examples</p>
+    <p class="eyebrow">Try it yourself</p>
+    <h1 tabindex="-1" data-page-heading>What your clients <span class="hl">actually get.</span></h1>
+    <p class="lede" style="margin-bottom:0">Two interactive examples of the work — flip them, drag them, tab through them. Both are labelled examples, not client results.</p>
+  </div></div>
+  <section>
+    <div class="wrap">
       <div class="demo">
         <div class="demo-head">
           <div>
@@ -312,10 +669,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           </div>
           <ul class="checklist" id="a11y-checks" aria-live="polite"></ul>
         </div>
-        <p class="demo-note">Example only. A real sprint covers keyboard navigation, labels, contrast, focus states, and alt text across the site — and you get a before/after checklist to hand your client.</p>
+        <p class="demo-note">Example only. A real sprint covers keyboard navigation, labels, contrast, focus states, and alt text across the site — and you get a before/after checklist to hand your client. <a href="#/sprints">See the sprint</a>.</p>
       </div>
 
-      <!-- Speed demo -->
       <div class="demo">
         <div class="demo-head">
           <div>
@@ -326,227 +682,53 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <div class="speed-metrics" id="speed-metrics"></div>
         <div class="slider-row">
           <label for="speed-slider">Before → after</label>
-          <input type="range" id="speed-slider" min="0" max="100" value="0" step="1">
+          <input type="range" id="speed-slider" aria-label="Before to after" min="0" max="100" value="0" step="1">
           <output id="speed-out" for="speed-slider">Before</output>
         </div>
         <p class="demo-note">Illustrative example numbers. Every sprint starts with a measured baseline of your client's site and ends with the same measurements re-run, so the improvement is documented — not promised in the abstract.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- OFFERINGS -->
-  <section id="sprints" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Agency menu</p>
-        <h2>Fixed-price sprints &amp; overflow</h2>
-        <p>Pick the sprint, send the site, get it back done under your brand. Anything outside the fixed scope is quoted separately before it starts — no surprise invoices, for you or your client.</p>
-      </div>
-
-      <div class="offers">
-        <article class="offer featured">
-          <p class="tag">Most requested</p>
-          <h3>Accessibility fix sprint</h3>
-          <p class="price">$750–$1,500 <span>fixed</span></p>
-          <p class="when">Delivered in 5–7 days</p>
-          <ul>
-            <li>Keyboard navigation through every flow</li>
-            <li>Form labels, focus states, alt text</li>
-            <li>Colour contrast brought to WCAG AA</li>
-            <li>Before/after checklist for your client</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="Accessibility fix sprint">Start this sprint</a>
-        </article>
-
-        <article class="offer">
-          <p class="tag">Core Web Vitals</p>
-          <h3>Speed sprint</h3>
-          <p class="price">$750 <span>fixed</span></p>
-          <p class="when">Measured before and after</p>
-          <ul>
-            <li>Image, font, and script diet</li>
-            <li>Caching and delivery tuning</li>
-            <li>Core Web Vitals pass, documented</li>
-            <li>Plain-English summary you can forward</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="Speed sprint">Start this sprint</a>
-        </article>
-
-        <article class="offer">
-          <p class="tag">Lead leaks, plugged</p>
-          <h3>Forms &amp; booking repair</h3>
-          <p class="price">$500–$1,000 <span>fixed</span></p>
-          <p class="when">Scoped per site</p>
-          <ul>
-            <li>Broken forms found and fixed</li>
-            <li>Spam protection that doesn't block buyers</li>
-            <li>Lead routing to email or your CRM</li>
-            <li>Test submissions verified end to end</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="Forms & booking repair">Start this sprint</a>
-        </article>
-
-        <article class="offer">
-          <p class="tag">Overflow capacity</p>
-          <h3>React / Next.js development</h3>
-          <p class="price">$75–$150<span>/hr</span></p>
-          <p class="when">10-hour minimum blocks</p>
-          <ul>
-            <li>Features, pages, and fixes in your stack</li>
-            <li>Works in your repo, your conventions</li>
-            <li>Tests and CI kept green</li>
-            <li>Daily progress notes you can relay</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="Overflow React / Next.js dev">Book a block</a>
-        </article>
-
-        <article class="offer">
-          <p class="tag">Recurring margin</p>
-          <h3>White-label care plans</h3>
-          <p class="price">$79<span>/mo per site</span></p>
-          <p class="when">You set the client price</p>
-          <ul>
-            <li>Updates, backups, uptime &amp; security checks</li>
-            <li>Small text and photo edits included</li>
-            <li>Monthly report under your brand</li>
-            <li>Your markup is yours — try the calculator below</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="White-label care plans">Add care plans</a>
-        </article>
-
-        <article class="offer">
-          <p class="tag">How it works</p>
-          <h3>White-label, properly</h3>
-          <p class="price">Your brand <span>on everything</span></p>
-          <p class="when">From first email to final report</p>
-          <ul>
-            <li>Deliverables carry your agency's name</li>
-            <li>I never contact your client directly</li>
-            <li>No poaching, no side deals — in writing</li>
-            <li>You own the relationship and the margin</li>
-          </ul>
-          <a class="btn small" href="#process">See the process</a>
-        </article>
-      </div>
-
-      <!-- Margin calculator -->
-      <div style="margin-top:28px" class="calc">
-        <div>
-          <h3>Care-plan margin calculator</h3>
-          <p>Care plans cost you $79/mo per site. Charge your clients what your market bears — the difference is recurring profit with none of the maintenance work.</p>
-          <label for="calc-sites">Client sites on care plans <output id="calc-sites-out">10 sites</output></label>
-          <input type="range" id="calc-sites" min="1" max="50" value="10" step="1">
-          <label for="calc-price">What you charge per site <output id="calc-price-out">$199/mo</output></label>
-          <input type="range" id="calc-price" min="99" max="399" value="199" step="10">
-        </div>
-        <div class="calc-out" aria-live="polite">
-          <div class="mono" style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted)">Your monthly margin</div>
-          <div class="big" id="calc-margin">$1,200</div>
-          <div class="row"><span>You bill clients</span><b id="calc-bill">$1,990/mo</b></div>
-          <div class="row"><span>Care plans cost you</span><b id="calc-cost">$790/mo</b></div>
-          <div class="row"><span>Margin per year</span><b id="calc-year">$14,400</b></div>
-        </div>
-      </div>
-
-      <h3 class="subhead">AI automation, for your clients too</h3>
-      <p>When a client asks for AI follow-up, intake, or reminders and it's outside your team's wheelhouse, it can still be your sale.</p>
-      <div class="offers">
-        <article class="offer">
-          <p class="tag">Start here</p>
-          <h3>AI automation audit</h3>
-          <p class="price">$750 <span>fixed</span></p>
-          <p class="when">Credited toward implementation</p>
-          <ul>
-            <li>Workflows mapped end to end</li>
-            <li>3 automations ranked by payback</li>
-            <li>Written plan you present as yours</li>
-            <li>Fee credited if they proceed within 30 days</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="AI automation audit">Start with an audit</a>
-        </article>
-        <article class="offer">
-          <p class="tag">Per workflow</p>
-          <h3>Automation builds</h3>
-          <p class="price">$1,500–$5,000</p>
-          <p class="when">Fixed quote per workflow</p>
-          <ul>
-            <li>Lead follow-up and intake</li>
-            <li>Appointment reminders, review requests</li>
-            <li>Reporting that shows the payback</li>
-            <li>AI answers grounded in the client's own info</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="Automation build">Scope a workflow</a>
-        </article>
-        <article class="offer">
-          <p class="tag">Ongoing</p>
-          <h3>Automation care retainer</h3>
-          <p class="price">$500–$1,500<span>/mo</span></p>
-          <p class="when">Monitoring &amp; tuning included</p>
-          <ul>
-            <li>Monitoring so failures surface fast</li>
-            <li>Prompt tuning and small changes</li>
-            <li>Monthly ROI report for your client</li>
-            <li>Scales with the number of workflows</li>
-          </ul>
-          <a class="btn small" href="#intake" data-service="Automation care retainer">Discuss a retainer</a>
-        </article>
+      <div class="cta-band">
+        <div><h3>Want this for a client site?</h3><p>Send the URL — fixed quote within one business day.</p></div>
+        <a class="btn lime" href="#/contact">Start a sprint</a>
       </div>
     </div>
   </section>
+</div>
 
-  <!-- TIMELINE -->
-  <section id="timeline" style="padding-top:0">
+<!-- ============ PRICING ============ -->
+<div class="page" data-page="pricing">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / Pricing</p>
+    <p class="eyebrow">Agency menu</p>
+    <h1 tabindex="-1" data-page-heading>Every price, <span class="hl">one page.</span></h1>
+    <p class="lede" style="margin-bottom:0">My price to you doesn't move when you quote your client. Anything outside fixed scope is quoted separately before it starts.</p>
+  </div></div>
+  <section>
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Example sprint</p>
-        <h2>Five to seven days, start to handover</h2>
-        <p>An example accessibility sprint timeline. Speed and forms sprints follow the same shape — audit, fix, verify, hand over with documentation.</p>
+      <div class="price-list">
+        <div class="price-row"><div><h3>Accessibility fix sprint</h3><p>Keyboard nav, labels, focus states, alt text, contrast to WCAG AA. 5–7 days. <a href="#/sprints">Details</a></p></div><div class="amt">$750–$1,500 <span>fixed</span></div><a class="btn small" href="#/contact" data-service="Accessibility fix sprint">Start</a></div>
+        <div class="price-row"><div><h3>Speed sprint</h3><p>Image/font/script diet, caching, Core Web Vitals measured before and after. <a href="#/sprints">Details</a></p></div><div class="amt">$750 <span>fixed</span></div><a class="btn small" href="#/contact" data-service="Speed sprint">Start</a></div>
+        <div class="price-row"><div><h3>Forms &amp; booking repair</h3><p>Broken forms fixed, spam protection, lead routing, verified end to end. <a href="#/sprints">Details</a></p></div><div class="amt">$500–$1,000 <span>fixed</span></div><a class="btn small" href="#/contact" data-service="Forms &amp; booking repair">Start</a></div>
+        <div class="price-row"><div><h3>Overflow React / Next.js dev</h3><p>In your repo and conventions, tests and CI green, 10-hour minimum blocks. <a href="#/overflow">Details</a></p></div><div class="amt">$75–$150<span>/hr</span></div><a class="btn small" href="#/contact" data-service="Overflow React / Next.js dev">Book</a></div>
+        <div class="price-row"><div><h3>White-label care plans</h3><p>Updates, backups, checks, small edits, branded monthly report. <a href="#/care-plans">Details &amp; calculator</a></p></div><div class="amt">$79<span>/mo per site</span></div><a class="btn small" href="#/contact" data-service="White-label care plans">Add</a></div>
+        <div class="price-row"><div><h3>AI automation audit</h3><p>Workflows mapped, 3 automations ranked by payback; credited toward implementation. <a href="#/ai-automation">Details</a></p></div><div class="amt">$750 <span>fixed</span></div><a class="btn small" href="#/contact" data-service="AI automation audit">Start</a></div>
+        <div class="price-row"><div><h3>Automation builds</h3><p>Lead follow-up, intake, reminders, review requests — per workflow. <a href="#/ai-automation">Details</a></p></div><div class="amt">$1,500–$5,000</div><a class="btn small" href="#/contact" data-service="Automation build">Scope</a></div>
+        <div class="price-row"><div><h3>Automation care retainer</h3><p>Monitoring, prompt tuning, monthly ROI report. <a href="#/ai-automation">Details</a></p></div><div class="amt">$500–$1,500<span>/mo</span></div><a class="btn small" href="#/contact" data-service="Automation care retainer">Discuss</a></div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Sprint phases" id="phase-tabs"></div>
-      <div class="timeline-panel" id="phase-panel" role="tabpanel" aria-live="polite"></div>
+      <p style="margin-top:22px;color:var(--muted)">Questions about how quoting works? See the <a href="#/faq">FAQ</a>.</p>
     </div>
   </section>
+</div>
 
-  <!-- PROCESS -->
-  <section id="process" style="padding-top:0">
+<!-- ============ FAQ ============ -->
+<div class="page" data-page="faq">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / FAQ</p>
+    <p class="eyebrow">Questions agencies ask</p>
+    <h1 tabindex="-1" data-page-heading>Before you send <span class="hl">the first site.</span></h1>
+  </div></div>
+  <section>
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Working together</p>
-        <h2>Simple for you, invisible to your client</h2>
-      </div>
-      <div class="cols">
-        <div class="panel">
-          <h3>The process</h3>
-          <ol class="steps">
-            <li><div><b>Send the site and the problem</b><span>URL, what's wrong (or what your client asked for), and your deadline. The intake form below takes two minutes.</span></div></li>
-            <li><div><b>Fixed quote within one business day</b><span>Scope and price in writing. You add your margin and quote your client — my number doesn't change.</span></div></li>
-            <li><div><b>Sprint runs behind the scenes</b><span>Daily progress notes in plain English, ready to forward. Your client hears from you, not me.</span></div></li>
-            <li><div><b>Handover with proof</b><span>Before/after checklist or measurements, under your brand, plus anything your team needs to maintain it.</span></div></li>
-          </ol>
-        </div>
-        <div class="panel">
-          <h3>What you provide</h3>
-          <ul class="provides">
-            <li><div>The site URL and access<small>Repo, CMS, or hosting access — whatever the sprint needs. Read-only is fine for an audit.</small></div></li>
-            <li><div>Your client's constraints<small>Brand rules, must-keep plugins, launch dates, anything off-limits.</small></div></li>
-            <li><div>One point of contact<small>You approve scope and sign off. No three-way email chains with your client.</small></div></li>
-            <li><div>Your logo and colours<small>So reports and checklists go out looking like your agency made them — because as far as your client knows, it did.</small></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="stack" aria-label="Technology stack">
-        <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Stripe</span><span>Jest + Testing Library</span><span>GitHub Actions CI</span><span>WCAG 2.2 AA</span><span>Core Web Vitals</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Questions agencies ask</p>
-        <h2>Before you send the first site</h2>
-      </div>
       <div class="faq">
         <details>
           <summary>Will you ever contact my client directly?</summary>
@@ -554,7 +736,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         </details>
         <details>
           <summary>How is pricing fixed if you haven't seen the site?</summary>
-          <p>Sprints have published ranges. You send the URL, I look before quoting, and the quote you get is the price — scope in writing. If something outside that scope turns up mid-sprint, it's flagged and quoted separately before any extra work happens.</p>
+          <p>Sprints have published ranges (see <a href="#/pricing">pricing</a>). You send the URL, I look before quoting, and the quote you get is the price — scope in writing. If something outside that scope turns up mid-sprint, it's flagged and quoted separately before any extra work happens.</p>
         </details>
         <details>
           <summary>What if the sprint uncovers a bigger problem?</summary>
@@ -562,28 +744,35 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         </details>
         <details>
           <summary>How fast can you start?</summary>
-          <p>Quotes come back within one business day. Sprints typically run 5–7 days from access being granted. If your client has a hard deadline, say so in the intake — you'll get a straight answer on whether it fits before you promise them anything.</p>
+          <p>Quotes come back within one business day. Sprints typically run 5–7 days from access being granted. If your client has a hard deadline, say so in the <a href="#/contact">intake</a> — you'll get a straight answer on whether it fits before you promise them anything.</p>
         </details>
         <details>
           <summary>What does the care plan actually cover?</summary>
-          <p>Hosting-side upkeep per site: updates, backups, uptime and security checks, small text/photo edits, and a monthly report under your brand. You charge your client your own rate; the calculator above shows what that margin looks like.</p>
+          <p>Hosting-side upkeep per site: updates, backups, uptime and security checks, small text/photo edits, and a monthly report under your brand. You charge your client your own rate; the <a href="#/care-plans">calculator</a> shows what that margin looks like.</p>
         </details>
         <details>
           <summary>Can you work in our repo and follow our conventions?</summary>
-          <p>Yes — overflow development happens in your codebase, your branching model, and your review process, with tests and CI kept green. It should look like your team wrote it, because for your client's purposes, your team did.</p>
+          <p>Yes — <a href="#/overflow">overflow development</a> happens in your codebase, your branching model, and your review process, with tests and CI kept green. It should look like your team wrote it, because for your client's purposes, your team did.</p>
         </details>
+      </div>
+      <div class="cta-band">
+        <div><h3>Still deciding?</h3><p>Send the site and the problem — the quote is fixed and there's no obligation to proceed.</p></div>
+        <a class="btn lime" href="#/contact">Start a sprint</a>
       </div>
     </div>
   </section>
+</div>
 
-  <!-- INTAKE -->
-  <section id="intake" style="padding-top:0">
+<!-- ============ CONTACT ============ -->
+<div class="page" data-page="contact">
+  <div class="page-hero"><div class="wrap page-hero-in">
+    <p class="crumbs"><a href="#/home">Home</a> / Contact</p>
+    <p class="eyebrow">Start a sprint</p>
+    <h1 tabindex="-1" data-page-heading>Tell me about <span class="hl">the site.</span></h1>
+    <p class="lede" style="margin-bottom:0">Fill this in and it composes a tidy brief you can copy and send however you like — email, Slack, carrier pigeon. Nothing is submitted from this page.</p>
+  </div></div>
+  <section>
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Start a sprint</p>
-        <h2>Tell me about the site</h2>
-        <p>Fill this in and it composes a tidy brief you can copy and send however you like — email, Slack, carrier pigeon. Nothing is submitted from this page.</p>
-      </div>
       <div class="intake">
         <form class="panel" id="intake-form" novalidate>
           <div class="field">
@@ -629,15 +818,52 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           <p class="copy-status" id="copy-status" role="status"></p>
         </div>
       </div>
+      <p style="margin-top:26px;color:var(--muted)">Not ready yet? Browse <a href="#/sprints">sprints</a>, <a href="#/examples">examples</a>, or <a href="#/pricing">pricing</a> first.</p>
     </div>
   </section>
+</div>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <span>White-label development for agencies — your brand, your client, dev work done.</span>
-    <span>Demo numbers on this page are labelled examples, not client results.</span>
+    <div class="foot-grid">
+      <div>
+        <h3>White-label dev partner</h3>
+        <p style="margin:0;max-width:26em">Your brand, your client, dev work done behind the scenes — fixed scope, fixed price, fast turnaround.</p>
+      </div>
+      <nav aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#/sprints" data-route-link="sprints">Fix sprints</a></li>
+          <li><a href="#/overflow" data-route-link="overflow">Overflow Dev</a></li>
+          <li><a href="#/care-plans" data-route-link="care-plans">Care Plans</a></li>
+          <li><a href="#/ai-automation" data-route-link="ai-automation">AI Automation</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#/home" data-route-link="home">Home</a></li>
+          <li><a href="#/examples" data-route-link="examples">Examples</a></li>
+          <li><a href="#/pricing" data-route-link="pricing">Pricing</a></li>
+          <li><a href="#/faq" data-route-link="faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Get started">
+        <h3>Get started</h3>
+        <ul>
+          <li><a href="#/contact" data-route-link="contact">Start a sprint</a></li>
+          <li><a href="#/contact" data-service="Accessibility fix sprint">Accessibility sprint</a></li>
+          <li><a href="#/contact" data-service="Speed sprint">Speed sprint</a></li>
+          <li><a href="#/contact" data-service="White-label care plans">Add care plans</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>White-label development for agencies — your brand, your client, dev work done.</span>
+      <span>Demo numbers on this site are labelled examples, not client results.</span>
+    </div>
   </div>
 </footer>
 
@@ -645,6 +871,81 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Router: hash routes like #/sprints ---------- */
+  var TITLES = {
+    "home":"White-Label Dev Partner for Agencies — Sprints, Overflow & Care Plans",
+    "sprints":"Fix Sprints — White-Label Dev Partner",
+    "overflow":"Overflow React / Next.js Dev — White-Label Dev Partner",
+    "care-plans":"White-Label Care Plans — White-Label Dev Partner",
+    "ai-automation":"AI Automation — White-Label Dev Partner",
+    "examples":"Examples — White-Label Dev Partner",
+    "pricing":"Pricing — White-Label Dev Partner",
+    "faq":"FAQ — White-Label Dev Partner",
+    "contact":"Start a Sprint — White-Label Dev Partner"
+  };
+  /* Old single-page anchors keep working */
+  var ALIASES = { "":"home", "top":"home", "demos":"examples", "intake":"contact",
+                  "process":"home", "timeline":"sprints" };
+  var pages = {};
+  document.querySelectorAll("[data-page]").forEach(function(el){ pages[el.getAttribute("data-page")] = el; });
+  var burger = $("burger"), mainNav = $("main-nav");
+  var firstRoute = true;
+
+  function routeFromHash(){
+    var h = window.location.hash.replace(/^#\/?/, "").split("?")[0].toLowerCase();
+    if (ALIASES.hasOwnProperty(h)) h = ALIASES[h];
+    return pages[h] ? h : "home";
+  }
+  function closeMenu(){
+    mainNav.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    burger.setAttribute("aria-label","Open menu");
+    burger.innerHTML = "☰ Menu";
+  }
+  function render(){
+    var route = routeFromHash();
+    Object.keys(pages).forEach(function(k){
+      var active = k === route;
+      pages[k].classList.toggle("active", active);
+      if (active) pages[k].removeAttribute("hidden"); else pages[k].setAttribute("hidden","");
+    });
+    document.querySelectorAll("[data-route-link]").forEach(function(a){
+      if (a.getAttribute("data-route-link") === route) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = TITLES[route] || TITLES.home;
+    closeMenu();
+    window.scrollTo(0,0);
+    if (!firstRoute){
+      var heading = pages[route].querySelector("[data-page-heading]");
+      if (heading) heading.focus({preventScroll:true});
+    }
+    firstRoute = false;
+  }
+  window.addEventListener("hashchange", function(){
+    if (window.location.hash === "#main"){ $("main").focus({preventScroll:true}); return; }
+    render();
+  });
+  burger.addEventListener("click", function(){
+    var open = mainNav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    burger.innerHTML = open ? "✕ Close" : "☰ Menu";
+    if (open){
+      var first = mainNav.querySelector("a");
+      if (first) first.focus();
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && mainNav.classList.contains("open")){
+      closeMenu(); burger.focus();
+    }
+  });
+  document.addEventListener("click", function(e){
+    if (mainNav.classList.contains("open") && !e.target.closest(".nav")) closeMenu();
+  });
+  render();
 
   /* ---------- Accessibility demo ---------- */
   var checks = {
@@ -806,8 +1107,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   document.querySelectorAll("[data-service]").forEach(function(a){
     a.addEventListener("click", function(){
       var sel = $("f-service");
+      var want = a.getAttribute("data-service").replace(/&amp;/g,"&");
       for (var i = 0; i < sel.options.length; i++){
-        if (sel.options[i].text === a.getAttribute("data-service")){ sel.selectedIndex = i; break; }
+        if (sel.options[i].text === want){ sel.selectedIndex = i; break; }
       }
       refreshBrief();
     });
