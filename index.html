@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>White-Label Dev Partner for Agencies — Sprints, Overflow &amp; Care Plans</title>
+<meta name="description" content="Fixed-price accessibility, speed, and forms sprints, overflow React/Next.js development, and white-label care plans for web and marketing agencies. Your brand, your client — dev work done behind the scenes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface2:#e4e9f0; --ink:#0d1526; --muted:#46536b;
+  --line:#c9d2df; --accent:#1d4ed8; --accent-ink:#ffffff; --lime:#b8e62e; --lime-ink:#16240a;
+  --hero-bg:#0b1220; --hero-ink:#f2f6ff; --hero-muted:#a9b8d4; --hero-line:#26334d;
+  --good:#12703c; --bad:#b3261e; --radius:18px;
+  --shadow:0 18px 44px rgba(13,21,38,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a0f1a; --surface:#121a2b; --surface2:#182338; --ink:#eef3fc; --muted:#a7b4cc;
+    --line:#2a3852; --accent:#7aa5ff; --accent-ink:#0a1226; --good:#5fd08c; --bad:#ff9d94;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,summary,input:not([type=checkbox],[type=radio]){min-height:2.5rem;font:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;min-height:40px}
+.brand .dot{width:26px;height:26px;border-radius:8px;background:var(--hero-bg);color:var(--lime);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.93rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+  font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.btn.lime{background:var(--lime);color:var(--lime-ink)}
+.btn.ghost{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn.small{padding:9px 16px;min-height:42px;font-size:.92rem}
+
+/* Hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 70% 10%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 80% at 70% 10%,#000 30%,transparent 75%)}
+.hero-in{position:relative;padding-top:72px;padding-bottom:64px;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 18px}
+h1{font-size:clamp(2.4rem,5.6vw,4.3rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px;font-weight:900}
+h1 .hl{color:var(--lime)}
+.lede{font-size:1.16rem;color:var(--hero-muted);max-width:36em;margin:0 0 30px}
+.lede strong{color:var(--hero-ink)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.hero-points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:.95rem;color:var(--hero-muted)}
+.hero-points li{display:flex;gap:9px;align-items:flex-start}
+.hero-points .tick{color:var(--lime);font-weight:900}
+.ticket{background:#101a2e;border:1px solid var(--hero-line);border-radius:var(--radius);padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.ticket h2{font-size:.82rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 16px;font-weight:600}
+.ticket .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed var(--hero-line);font-size:.95rem}
+.ticket .row:first-of-type{border-top:none}
+.ticket .row b{color:var(--lime);font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.ticket p{color:var(--hero-muted);font-size:.88rem;margin:16px 0 0}
+
+/* Sections */
+section{padding:76px 0}
+.sec-head{max-width:46em;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px;font-weight:900}
+.sec-head p{color:var(--muted);font-size:1.06rem;margin:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+
+/* Demo panels */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:28px;margin-bottom:28px}
+.demo-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.demo-head h3{margin:0;font-size:1.35rem;letter-spacing:-.015em}
+.demo-head p{color:var(--muted);margin:6px 0 0;max-width:38em}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:none;background:transparent;color:var(--muted);font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:#14213a}
+.browser-bar{display:flex;align-items:center;gap:7px;background:#e8edf4;padding:10px 14px;border-bottom:1px solid #d3dbe7}
+.browser-bar i{width:11px;height:11px;border-radius:50%;background:#c3cede;display:block}
+.browser-bar span{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:#5a6a84;margin-left:8px}
+.browser-body{padding:26px}
+.browser-body h4{margin:0 0 4px;font-size:1.15rem}
+.browser-body .sub{margin:0 0 20px;font-size:.9rem}
+/* broken state (intentional, labelled) */
+.broken .sub{color:#a8b4c6}
+.broken input{width:100%;padding:8px 10px;border:1px solid #dbe2ec;border-radius:6px;margin-bottom:12px;color:#8b98ad;background:#fbfcfe;font-size:.9rem;min-height:34px}
+.broken input::placeholder{color:#b3bfd1}
+.broken .fake-btn{display:inline-block;background:#c9d6ea;color:#eef3fb;padding:6px 14px;border-radius:6px;font-size:.85rem;cursor:pointer}
+.broken .fine{color:#b3bfd1;font-size:.75rem;margin-top:14px}
+/* fixed state */
+.fixed .sub{color:#3d4d68}
+.fixed label{display:block;font-weight:700;font-size:.9rem;margin:0 0 6px}
+.fixed input{width:100%;padding:12px 14px;border:2px solid #5a6a84;border-radius:10px;margin-bottom:16px;font-size:1rem;color:#14213a;background:#fff;min-height:48px}
+.fixed input:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.fixed .real-btn{background:#1d4ed8;color:#fff;border:none;font-weight:800;padding:13px 26px;border-radius:999px;cursor:pointer;min-height:48px}
+.fixed .fine{color:#3d4d68;font-size:.82rem;margin-top:14px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.checklist li{display:flex;gap:11px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.95rem}
+.checklist .mark{font-weight:900;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;margin-top:1px}
+.checklist li.ok .mark{background:var(--good);color:#fff}
+.checklist li.no .mark{background:var(--bad);color:#fff}
+.checklist small{display:block;color:var(--muted)}
+.demo-note{font-size:.85rem;color:var(--muted);margin:18px 0 0}
+
+/* Speed demo */
+.speed-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.metric{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.metric .name{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.metric .val{font-size:1.9rem;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}
+.metric .from{font-size:.85rem;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--bad);transition:width .25s ease,background .25s ease}
+.slider-row{display:flex;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.slider-row label{font-weight:800}
+.slider-row input[type=range]{flex:1;min-width:180px;accent-color:var(--accent);height:36px}
+.slider-row output{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--surface2);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+
+/* Offer cards */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.offer.featured{border:2px solid var(--accent)}
+.offer .tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+.offer h3{margin:0 0 8px;font-size:1.25rem;letter-spacing:-.015em}
+.offer .price{font-size:1.55rem;font-weight:900;letter-spacing:-.02em;margin:2px 0}
+.offer .price span{font-size:.9rem;font-weight:600;color:var(--muted)}
+.offer .when{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.offer ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;font-size:.94rem;color:var(--muted)}
+.offer ul li{display:flex;gap:9px}
+.offer ul li::before{content:"—";color:var(--accent);font-weight:900}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.subhead{font-size:1.3rem;letter-spacing:-.015em;margin:52px 0 6px;font-weight:900}
+.subhead + p{color:var(--muted);margin:0 0 24px;max-width:44em}
+
+/* Calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:var(--hero-bg);color:var(--hero-ink);border-radius:calc(var(--radius) + 6px);padding:36px}
+.calc h3{margin:0 0 10px;font-size:1.6rem;letter-spacing:-.02em}
+.calc p{color:var(--hero-muted);margin:0 0 22px}
+.calc label{display:block;font-weight:700;margin:18px 0 6px}
+.calc label output{font-family:"IBM Plex Mono",monospace;color:var(--lime);float:right}
+.calc input[type=range]{width:100%;accent-color:var(--lime);height:36px}
+.calc-out{background:#101a2e;border:1px solid var(--hero-line);border-radius:var(--radius);padding:26px}
+.calc-out .big{font-size:2.6rem;font-weight:900;letter-spacing:-.03em;color:var(--lime);line-height:1}
+.calc-out .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px dashed var(--hero-line);font-size:.94rem;color:var(--hero-muted)}
+.calc-out .row b{color:var(--hero-ink);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.calc-out .row:first-of-type{border-top:none;margin-top:14px}
+
+/* Timeline */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:46px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timeline-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.timeline-panel h3{margin:0 0 10px;font-size:1.35rem}
+.timeline-panel p{color:var(--muted);margin:0}
+.timeline-panel h4{margin:0 0 12px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.deliver{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.95rem}
+.deliver li{display:flex;gap:10px;align-items:flex-start}
+.deliver li::before{content:"✓";font-weight:900;color:var(--good);flex:none}
+
+/* Process / provides */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.panel h3{margin:0 0 18px;font-size:1.25rem}
+.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:18px}
+.steps li{counter-increment:step;display:flex;gap:16px}
+.steps li::before{content:counter(step);flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.94rem}
+.provides{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:.96rem}
+.provides li{display:flex;gap:11px;align-items:flex-start}
+.provides li::before{content:"→";font-weight:900;color:var(--accent);flex:none}
+.provides small{display:block;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font-family:"IBM Plex Mono",monospace;font-size:.82rem;background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600}
+
+/* FAQ */
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 22px}
+summary{cursor:pointer;font-weight:800;padding:16px 0;min-height:48px;display:flex;align-items:center}
+details p{color:var(--muted);margin:0 0 18px;max-width:44em}
+
+/* Intake */
+.intake{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+form.panel{display:grid;gap:16px}
+.field label{display:block;font-weight:700;font-size:.93rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;min-height:48px}
+.field textarea{min-height:104px;resize:vertical}
+.summary-box{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);padding:28px;position:sticky;top:92px}
+.summary-box h3{margin:0 0 6px;font-size:1.2rem}
+.summary-box p{color:var(--hero-muted);font-size:.92rem;margin:0 0 16px}
+.summary-box pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.65;background:#101a2e;border:1px solid var(--hero-line);border-radius:12px;padding:18px;margin:0 0 18px;min-height:180px}
+.copy-status{font-size:.9rem;color:var(--lime);min-height:1.4em;margin:10px 0 0}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:920px){
+  .hero-in{grid-template-columns:1fr;padding-top:52px;padding-bottom:48px}
+  .offers{grid-template-columns:1fr 1fr}
+  .demo-grid,.timeline-panel,.cols,.intake,.calc{grid-template-columns:1fr}
+  .speed-metrics{grid-template-columns:1fr 1fr}
+  .summary-box{position:static}
+  section{padding:56px 0}
+}
+@media (max-width:560px){
+  .offers{grid-template-columns:1fr}
+  .hero-points{grid-template-columns:1fr}
+  .demo,.calc{padding:22px}
+  .nav nav a{padding:10px 8px}
+  .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true">&lt;/&gt;</span> White-label dev partner</a>
+    <nav aria-label="Page sections">
+      <a href="#demos">Demos</a>
+      <a href="#sprints">Sprints &amp; pricing</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#intake">Start a sprint</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">For web &amp; marketing agencies</p>
+        <h1>Extra dev capacity, <span class="hl">without another hire.</span></h1>
+        <p class="lede">Your clients see <strong>your agency</strong>. I do the development work behind the scenes — accessibility fixes, speed work, broken forms, overflow React builds, and white-label care plans you mark up. <strong>Fixed scope, fixed price, fast turnaround.</strong></p>
+        <div class="hero-ctas">
+          <a class="btn lime" href="#intake">Book a sprint</a>
+          <a class="btn ghost" href="#demos">See the before / afters</a>
+        </div>
+        <ul class="hero-points">
+          <li><span class="tick" aria-hidden="true">✓</span> You keep the client relationship</li>
+          <li><span class="tick" aria-hidden="true">✓</span> No client poaching — ever</li>
+          <li><span class="tick" aria-hidden="true">✓</span> Your brand on every deliverable</li>
+          <li><span class="tick" aria-hidden="true">✓</span> Price agreed before work starts</li>
+        </ul>
+      </div>
+      <div class="ticket" aria-label="Sprint menu at a glance">
+        <h2>The menu, at a glance</h2>
+        <div class="row"><span>Accessibility fix sprint</span><b>$750–$1,500</b></div>
+        <div class="row"><span>Speed sprint</span><b>$750 fixed</b></div>
+        <div class="row"><span>Forms &amp; booking repair</span><b>$500–$1,000</b></div>
+        <div class="row"><span>Overflow React / Next.js</span><b>$75–$150/hr</b></div>
+        <div class="row"><span>White-label care plan</span><b>$79/mo per site</b></div>
+        <p>Most sprints land in 5–7 days. You quote your client whatever margin you like — my price to you doesn't move.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMOS -->
+  <section id="demos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Try it yourself</p>
+        <h2>What your clients actually get</h2>
+        <p>Two interactive examples of the work — flip them, drag them, tab through them. Both are labelled examples, not client results.</p>
+      </div>
+
+      <!-- Accessibility demo -->
+      <div class="demo">
+        <div class="demo-head">
+          <div>
+            <h3>Accessibility fix sprint — before / after</h3>
+            <p>The same booking form, broken and fixed. Try pressing <kbd class="mono">Tab</kbd> through each version: in the broken one, the “button” can't even be reached by keyboard.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Toggle accessibility demo state">
+            <button type="button" id="a11y-broken" aria-pressed="true">Before</button>
+            <button type="button" id="a11y-fixed" aria-pressed="false">After</button>
+          </div>
+        </div>
+        <div class="demo-grid">
+          <div class="browser" aria-label="Example booking form">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourclientsite.com/book</span></div>
+            <div class="browser-body broken" id="a11y-form">
+              <h4>Book an appointment</h4>
+              <p class="sub">Pick a time and we'll confirm by text.</p>
+              <div id="a11y-fields">
+                <input type="text" placeholder="Your name" aria-label="Example broken field: name, placeholder only">
+                <input type="text" placeholder="Phone number" aria-label="Example broken field: phone, placeholder only">
+                <span class="fake-btn">Book now</span>
+                <p class="fine">By booking you agree to our terms and cancellation policy.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="checklist" id="a11y-checks" aria-live="polite"></ul>
+        </div>
+        <p class="demo-note">Example only. A real sprint covers keyboard navigation, labels, contrast, focus states, and alt text across the site — and you get a before/after checklist to hand your client.</p>
+      </div>
+
+      <!-- Speed demo -->
+      <div class="demo">
+        <div class="demo-head">
+          <div>
+            <h3>Speed sprint — drag from slow to fast</h3>
+            <p>Image, font, and script diet plus caching, measured against Core Web Vitals. Drag the slider to see the kind of movement a sprint targets.</p>
+          </div>
+        </div>
+        <div class="speed-metrics" id="speed-metrics"></div>
+        <div class="slider-row">
+          <label for="speed-slider">Before → after</label>
+          <input type="range" id="speed-slider" min="0" max="100" value="0" step="1">
+          <output id="speed-out" for="speed-slider">Before</output>
+        </div>
+        <p class="demo-note">Illustrative example numbers. Every sprint starts with a measured baseline of your client's site and ends with the same measurements re-run, so the improvement is documented — not promised in the abstract.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERINGS -->
+  <section id="sprints" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Agency menu</p>
+        <h2>Fixed-price sprints &amp; overflow</h2>
+        <p>Pick the sprint, send the site, get it back done under your brand. Anything outside the fixed scope is quoted separately before it starts — no surprise invoices, for you or your client.</p>
+      </div>
+
+      <div class="offers">
+        <article class="offer featured">
+          <p class="tag">Most requested</p>
+          <h3>Accessibility fix sprint</h3>
+          <p class="price">$750–$1,500 <span>fixed</span></p>
+          <p class="when">Delivered in 5–7 days</p>
+          <ul>
+            <li>Keyboard navigation through every flow</li>
+            <li>Form labels, focus states, alt text</li>
+            <li>Colour contrast brought to WCAG AA</li>
+            <li>Before/after checklist for your client</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="Accessibility fix sprint">Start this sprint</a>
+        </article>
+
+        <article class="offer">
+          <p class="tag">Core Web Vitals</p>
+          <h3>Speed sprint</h3>
+          <p class="price">$750 <span>fixed</span></p>
+          <p class="when">Measured before and after</p>
+          <ul>
+            <li>Image, font, and script diet</li>
+            <li>Caching and delivery tuning</li>
+            <li>Core Web Vitals pass, documented</li>
+            <li>Plain-English summary you can forward</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="Speed sprint">Start this sprint</a>
+        </article>
+
+        <article class="offer">
+          <p class="tag">Lead leaks, plugged</p>
+          <h3>Forms &amp; booking repair</h3>
+          <p class="price">$500–$1,000 <span>fixed</span></p>
+          <p class="when">Scoped per site</p>
+          <ul>
+            <li>Broken forms found and fixed</li>
+            <li>Spam protection that doesn't block buyers</li>
+            <li>Lead routing to email or your CRM</li>
+            <li>Test submissions verified end to end</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="Forms & booking repair">Start this sprint</a>
+        </article>
+
+        <article class="offer">
+          <p class="tag">Overflow capacity</p>
+          <h3>React / Next.js development</h3>
+          <p class="price">$75–$150<span>/hr</span></p>
+          <p class="when">10-hour minimum blocks</p>
+          <ul>
+            <li>Features, pages, and fixes in your stack</li>
+            <li>Works in your repo, your conventions</li>
+            <li>Tests and CI kept green</li>
+            <li>Daily progress notes you can relay</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="Overflow React / Next.js dev">Book a block</a>
+        </article>
+
+        <article class="offer">
+          <p class="tag">Recurring margin</p>
+          <h3>White-label care plans</h3>
+          <p class="price">$79<span>/mo per site</span></p>
+          <p class="when">You set the client price</p>
+          <ul>
+            <li>Updates, backups, uptime &amp; security checks</li>
+            <li>Small text and photo edits included</li>
+            <li>Monthly report under your brand</li>
+            <li>Your markup is yours — try the calculator below</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="White-label care plans">Add care plans</a>
+        </article>
+
+        <article class="offer">
+          <p class="tag">How it works</p>
+          <h3>White-label, properly</h3>
+          <p class="price">Your brand <span>on everything</span></p>
+          <p class="when">From first email to final report</p>
+          <ul>
+            <li>Deliverables carry your agency's name</li>
+            <li>I never contact your client directly</li>
+            <li>No poaching, no side deals — in writing</li>
+            <li>You own the relationship and the margin</li>
+          </ul>
+          <a class="btn small" href="#process">See the process</a>
+        </article>
+      </div>
+
+      <!-- Margin calculator -->
+      <div style="margin-top:28px" class="calc">
+        <div>
+          <h3>Care-plan margin calculator</h3>
+          <p>Care plans cost you $79/mo per site. Charge your clients what your market bears — the difference is recurring profit with none of the maintenance work.</p>
+          <label for="calc-sites">Client sites on care plans <output id="calc-sites-out">10 sites</output></label>
+          <input type="range" id="calc-sites" min="1" max="50" value="10" step="1">
+          <label for="calc-price">What you charge per site <output id="calc-price-out">$199/mo</output></label>
+          <input type="range" id="calc-price" min="99" max="399" value="199" step="10">
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="mono" style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted)">Your monthly margin</div>
+          <div class="big" id="calc-margin">$1,200</div>
+          <div class="row"><span>You bill clients</span><b id="calc-bill">$1,990/mo</b></div>
+          <div class="row"><span>Care plans cost you</span><b id="calc-cost">$790/mo</b></div>
+          <div class="row"><span>Margin per year</span><b id="calc-year">$14,400</b></div>
+        </div>
+      </div>
+
+      <h3 class="subhead">AI automation, for your clients too</h3>
+      <p>When a client asks for AI follow-up, intake, or reminders and it's outside your team's wheelhouse, it can still be your sale.</p>
+      <div class="offers">
+        <article class="offer">
+          <p class="tag">Start here</p>
+          <h3>AI automation audit</h3>
+          <p class="price">$750 <span>fixed</span></p>
+          <p class="when">Credited toward implementation</p>
+          <ul>
+            <li>Workflows mapped end to end</li>
+            <li>3 automations ranked by payback</li>
+            <li>Written plan you present as yours</li>
+            <li>Fee credited if they proceed within 30 days</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="AI automation audit">Start with an audit</a>
+        </article>
+        <article class="offer">
+          <p class="tag">Per workflow</p>
+          <h3>Automation builds</h3>
+          <p class="price">$1,500–$5,000</p>
+          <p class="when">Fixed quote per workflow</p>
+          <ul>
+            <li>Lead follow-up and intake</li>
+            <li>Appointment reminders, review requests</li>
+            <li>Reporting that shows the payback</li>
+            <li>AI answers grounded in the client's own info</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="Automation build">Scope a workflow</a>
+        </article>
+        <article class="offer">
+          <p class="tag">Ongoing</p>
+          <h3>Automation care retainer</h3>
+          <p class="price">$500–$1,500<span>/mo</span></p>
+          <p class="when">Monitoring &amp; tuning included</p>
+          <ul>
+            <li>Monitoring so failures surface fast</li>
+            <li>Prompt tuning and small changes</li>
+            <li>Monthly ROI report for your client</li>
+            <li>Scales with the number of workflows</li>
+          </ul>
+          <a class="btn small" href="#intake" data-service="Automation care retainer">Discuss a retainer</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Example sprint</p>
+        <h2>Five to seven days, start to handover</h2>
+        <p>An example accessibility sprint timeline. Speed and forms sprints follow the same shape — audit, fix, verify, hand over with documentation.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Sprint phases" id="phase-tabs"></div>
+      <div class="timeline-panel" id="phase-panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Working together</p>
+        <h2>Simple for you, invisible to your client</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>The process</h3>
+          <ol class="steps">
+            <li><div><b>Send the site and the problem</b><span>URL, what's wrong (or what your client asked for), and your deadline. The intake form below takes two minutes.</span></div></li>
+            <li><div><b>Fixed quote within one business day</b><span>Scope and price in writing. You add your margin and quote your client — my number doesn't change.</span></div></li>
+            <li><div><b>Sprint runs behind the scenes</b><span>Daily progress notes in plain English, ready to forward. Your client hears from you, not me.</span></div></li>
+            <li><div><b>Handover with proof</b><span>Before/after checklist or measurements, under your brand, plus anything your team needs to maintain it.</span></div></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>What you provide</h3>
+          <ul class="provides">
+            <li><div>The site URL and access<small>Repo, CMS, or hosting access — whatever the sprint needs. Read-only is fine for an audit.</small></div></li>
+            <li><div>Your client's constraints<small>Brand rules, must-keep plugins, launch dates, anything off-limits.</small></div></li>
+            <li><div>One point of contact<small>You approve scope and sign off. No three-way email chains with your client.</small></div></li>
+            <li><div>Your logo and colours<small>So reports and checklists go out looking like your agency made them — because as far as your client knows, it did.</small></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack" aria-label="Technology stack">
+        <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Stripe</span><span>Jest + Testing Library</span><span>GitHub Actions CI</span><span>WCAG 2.2 AA</span><span>Core Web Vitals</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Questions agencies ask</p>
+        <h2>Before you send the first site</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Will you ever contact my client directly?</summary>
+          <p>No. All communication runs through you, deliverables carry your brand, and the no-poaching commitment goes in writing before the first sprint. Your client relationship is the asset — I'm not here to compete for it.</p>
+        </details>
+        <details>
+          <summary>How is pricing fixed if you haven't seen the site?</summary>
+          <p>Sprints have published ranges. You send the URL, I look before quoting, and the quote you get is the price — scope in writing. If something outside that scope turns up mid-sprint, it's flagged and quoted separately before any extra work happens.</p>
+        </details>
+        <details>
+          <summary>What if the sprint uncovers a bigger problem?</summary>
+          <p>You get a short written note on what was found, what it affects, and what fixing it would cost — phrased so you can forward it to your client. Whether it becomes a sale is your call; the original sprint still finishes on scope.</p>
+        </details>
+        <details>
+          <summary>How fast can you start?</summary>
+          <p>Quotes come back within one business day. Sprints typically run 5–7 days from access being granted. If your client has a hard deadline, say so in the intake — you'll get a straight answer on whether it fits before you promise them anything.</p>
+        </details>
+        <details>
+          <summary>What does the care plan actually cover?</summary>
+          <p>Hosting-side upkeep per site: updates, backups, uptime and security checks, small text/photo edits, and a monthly report under your brand. You charge your client your own rate; the calculator above shows what that margin looks like.</p>
+        </details>
+        <details>
+          <summary>Can you work in our repo and follow our conventions?</summary>
+          <p>Yes — overflow development happens in your codebase, your branching model, and your review process, with tests and CI kept green. It should look like your team wrote it, because for your client's purposes, your team did.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTAKE -->
+  <section id="intake" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Start a sprint</p>
+        <h2>Tell me about the site</h2>
+        <p>Fill this in and it composes a tidy brief you can copy and send however you like — email, Slack, carrier pigeon. Nothing is submitted from this page.</p>
+      </div>
+      <div class="intake">
+        <form class="panel" id="intake-form" novalidate>
+          <div class="field">
+            <label for="f-agency">Your agency</label>
+            <input id="f-agency" name="agency" type="text" autocomplete="organization" placeholder="e.g. Northbeam Marketing">
+          </div>
+          <div class="field">
+            <label for="f-name">Your name &amp; email</label>
+            <input id="f-name" name="name" type="text" autocomplete="email" placeholder="e.g. Alex — alex@northbeam.example">
+          </div>
+          <div class="field">
+            <label for="f-service">What do you need?</label>
+            <select id="f-service" name="service">
+              <option>Accessibility fix sprint</option>
+              <option>Speed sprint</option>
+              <option>Forms &amp; booking repair</option>
+              <option>Overflow React / Next.js dev</option>
+              <option>White-label care plans</option>
+              <option>AI automation audit</option>
+              <option>Automation build</option>
+              <option>Automation care retainer</option>
+              <option>Not sure yet — advise me</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-site">Client site (URL or type of business)</label>
+            <input id="f-site" name="site" type="text" placeholder="e.g. clientsite.com — dental practice, WordPress">
+          </div>
+          <div class="field">
+            <label for="f-deadline">Deadline your client is working to</label>
+            <input id="f-deadline" name="deadline" type="text" placeholder="e.g. Launching a campaign on the 20th">
+          </div>
+          <div class="field">
+            <label for="f-notes">Anything else?</label>
+            <textarea id="f-notes" name="notes" placeholder="Constraints, access details, what success looks like…"></textarea>
+          </div>
+        </form>
+        <div class="summary-box">
+          <h3>Your sprint brief</h3>
+          <p>Updates as you type. Copy it and send it over — you'll get a fixed quote within one business day.</p>
+          <pre id="summary" aria-live="polite"></pre>
+          <button class="btn lime" type="button" id="copy-btn">Copy the brief</button>
+          <p class="copy-status" id="copy-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>White-label development for agencies — your brand, your client, dev work done.</span>
+    <span>Demo numbers on this page are labelled examples, not client results.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Accessibility demo ---------- */
+  var checks = {
+    broken: [
+      {ok:false, t:"Placeholder-only fields", s:"Labels vanish the moment someone types — screen readers get nothing."},
+      {ok:false, t:"“Button” isn't a button", s:"A styled box: unreachable by Tab, invisible to assistive tech."},
+      {ok:false, t:"Contrast fails WCAG AA", s:"Pale grey text on white — hard to read for low-vision visitors."},
+      {ok:false, t:"Tiny tap targets", s:"Small fields and a small target frustrate touch and motor-impaired users."}
+    ],
+    fixed: [
+      {ok:true, t:"Real labels, always visible", s:"Every field is named for sighted and screen-reader users alike."},
+      {ok:true, t:"A real button, keyboard-reachable", s:"Tab to it, see the focus ring, press Enter — it just works."},
+      {ok:true, t:"Contrast passes WCAG AA", s:"Body text and controls meet 4.5:1 or better."},
+      {ok:true, t:"Comfortable tap targets", s:"48px fields and button — easy on touch, forgiving of shaky hands."}
+    ]
+  };
+  var brokenHTML =
+    '<input type="text" placeholder="Your name" aria-label="Example broken field: name, placeholder only">' +
+    '<input type="text" placeholder="Phone number" aria-label="Example broken field: phone, placeholder only">' +
+    '<span class="fake-btn">Book now</span>' +
+    '<p class="fine">By booking you agree to our terms and cancellation policy.</p>';
+  var fixedHTML =
+    '<label for="demo-name">Your name</label>' +
+    '<input id="demo-name" type="text" autocomplete="name" placeholder="e.g. Jordan Lee">' +
+    '<label for="demo-phone">Phone number</label>' +
+    '<input id="demo-phone" type="tel" autocomplete="tel" placeholder="e.g. (555) 010-2030">' +
+    '<button type="button" class="real-btn" id="demo-book">Book now</button>' +
+    '<p class="fine">By booking you agree to our terms and cancellation policy.</p>' +
+    '<p class="fine" id="demo-booked" role="status" style="font-weight:700;color:#12703c"></p>';
+
+  function setA11y(mode){
+    var isFixed = mode === "fixed";
+    $("a11y-broken").setAttribute("aria-pressed", String(!isFixed));
+    $("a11y-fixed").setAttribute("aria-pressed", String(isFixed));
+    var form = $("a11y-form");
+    form.className = "browser-body " + mode;
+    $("a11y-fields").innerHTML = isFixed ? fixedHTML : brokenHTML;
+    $("a11y-checks").innerHTML = checks[mode].map(function(c){
+      return '<li class="' + (c.ok ? "ok" : "no") + '"><span class="mark" aria-hidden="true">' +
+        (c.ok ? "✓" : "✕") + '</span><div><strong>' + c.t + '</strong><small>' + c.s + '</small></div></li>';
+    }).join("");
+    if (isFixed){
+      $("demo-book").addEventListener("click", function(){
+        $("demo-booked").textContent = "✓ That's the idea — a real button, reachable and operable by keyboard, mouse, or touch.";
+      });
+    }
+  }
+  $("a11y-broken").addEventListener("click", function(){ setA11y("broken"); });
+  $("a11y-fixed").addEventListener("click", function(){ setA11y("fixed"); });
+  setA11y("broken");
+
+  /* ---------- Speed demo ---------- */
+  var metrics = [
+    {name:"Largest Contentful Paint", from:4.8, to:1.6, unit:"s", dec:1, note:"was 4.8s"},
+    {name:"Cumulative Layout Shift", from:0.31, to:0.02, unit:"", dec:2, note:"was 0.31"},
+    {name:"JavaScript shipped", from:612, to:184, unit:" KB", dec:0, note:"was 612 KB"},
+    {name:"Performance score", from:42, to:96, unit:"/100", dec:0, note:"was 42/100", higher:true}
+  ];
+  $("speed-metrics").innerHTML = metrics.map(function(m,i){
+    return '<div class="metric"><div class="name">' + m.name + '</div>' +
+      '<div class="val" id="metric-val-' + i + '"></div>' +
+      '<div class="from">' + m.note + ' (example)</div>' +
+      '<div class="bar" aria-hidden="true"><i id="metric-bar-' + i + '"></i></div></div>';
+  }).join("");
+  function setSpeed(pct){
+    var t = pct / 100;
+    metrics.forEach(function(m,i){
+      var v = m.from + (m.to - m.from) * t;
+      $("metric-val-" + i).textContent = v.toFixed(m.dec) + m.unit;
+      var bar = $("metric-bar-" + i);
+      var fill = m.higher ? v : 100 - (t * 78);
+      bar.style.width = Math.max(6, Math.min(100, fill)) + "%";
+      bar.style.background = t > 0.66 ? "var(--good)" : (t > 0.33 ? "#c07a12" : "var(--bad)");
+    });
+    $("speed-out").textContent = pct === 0 ? "Before" : (pct === 100 ? "After" : pct + "% of the way");
+  }
+  $("speed-slider").addEventListener("input", function(e){ setSpeed(Number(e.target.value)); });
+  setSpeed(0);
+
+  /* ---------- Margin calculator ---------- */
+  var money = function(n){ return "$" + n.toLocaleString("en-US"); };
+  function setCalc(){
+    var sites = Number($("calc-sites").value);
+    var price = Number($("calc-price").value);
+    $("calc-sites-out").textContent = sites + (sites === 1 ? " site" : " sites");
+    $("calc-price-out").textContent = money(price) + "/mo";
+    var bill = sites * price, cost = sites * 79, margin = bill - cost;
+    $("calc-margin").textContent = money(margin);
+    $("calc-bill").textContent = money(bill) + "/mo";
+    $("calc-cost").textContent = money(cost) + "/mo";
+    $("calc-year").textContent = money(margin * 12);
+  }
+  $("calc-sites").addEventListener("input", setCalc);
+  $("calc-price").addEventListener("input", setCalc);
+  setCalc();
+
+  /* ---------- Sprint timeline ---------- */
+  var phases = [
+    {tab:"Day 0 · Intake", title:"Intake & fixed quote",
+     body:"You send the site and the problem. I review access, confirm scope, and return a fixed price you can mark up and quote to your client with confidence.",
+     items:["Site reviewed before quoting","Scope & price in writing","No-poaching terms agreed","Start date confirmed"]},
+    {tab:"Days 1–2 · Audit", title:"Audit & baseline",
+     body:"The site is measured as it stands — keyboard flows, labels, contrast, focus states, alt text — so the before picture is documented, not assumed.",
+     items:["Full keyboard walkthrough","Contrast & label inventory","Prioritised fix list","Baseline shared with you"]},
+    {tab:"Days 3–5 · Fixes", title:"Fixes, in your stack",
+     body:"Fixes land in your repo or CMS following your conventions. Daily plain-English progress notes you can forward to your client as-is.",
+     items:["Keyboard nav & focus states fixed","Labels, alt text, contrast to AA","Daily progress notes","Nothing client-facing without your OK"]},
+    {tab:"Day 6 · Verify", title:"Verification pass",
+     body:"Every fixed flow is re-tested end to end — keyboard only, zoomed, and with assistive-tech checks — against the original baseline.",
+     items:["Keyboard-only re-test","Before/after measurements","Regression check on key flows","Open issues flagged honestly"]},
+    {tab:"Day 7 · Handover", title:"Handover under your brand",
+     body:"You receive the before/after checklist with your agency's branding, ready to present. Your client sees your agency delivering — because it did.",
+     items:["Branded before/after checklist","Summary you can forward verbatim","Maintenance notes for your team","Care-plan option if they want cover"]}
+  ];
+  var tabsEl = $("phase-tabs");
+  tabsEl.innerHTML = phases.map(function(p,i){
+    return '<button type="button" role="tab" id="phase-tab-' + i + '" aria-selected="' + (i===0) + '">' + p.tab + '</button>';
+  }).join("");
+  function setPhase(i){
+    phases.forEach(function(_,j){
+      $("phase-tab-" + j).setAttribute("aria-selected", String(j === i));
+    });
+    var p = phases[i];
+    $("phase-panel").innerHTML =
+      '<div><h3>' + p.title + '</h3><p>' + p.body + '</p></div>' +
+      '<div><h4>Deliverables</h4><ul class="deliver">' +
+      p.items.map(function(it){ return "<li>" + it + "</li>"; }).join("") +
+      '</ul></div>';
+  }
+  phases.forEach(function(_,i){
+    $("phase-tab-" + i).addEventListener("click", function(){ setPhase(i); });
+  });
+  setPhase(0);
+
+  /* ---------- Intake brief ---------- */
+  var fields = ["f-agency","f-name","f-service","f-site","f-deadline","f-notes"];
+  function brief(){
+    var v = function(id){ return $(id).value.trim(); };
+    var lines = [
+      "SPRINT BRIEF — white-label dev partner",
+      "",
+      "Agency: " + (v("f-agency") || "(your agency)"),
+      "Contact: " + (v("f-name") || "(name & email)"),
+      "Needed: " + v("f-service"),
+      "Client site: " + (v("f-site") || "(URL / type of business)"),
+      "Client deadline: " + (v("f-deadline") || "(none stated)")
+    ];
+    if (v("f-notes")) lines.push("", "Notes: " + v("f-notes"));
+    lines.push("", "Please quote fixed scope & price. White-label: deliver under our brand, no direct client contact.");
+    return lines.join("\n");
+  }
+  function refreshBrief(){ $("summary").textContent = brief(); }
+  fields.forEach(function(id){
+    $(id).addEventListener("input", refreshBrief);
+    $(id).addEventListener("change", refreshBrief);
+  });
+  refreshBrief();
+
+  document.querySelectorAll("[data-service]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var sel = $("f-service");
+      for (var i = 0; i < sel.options.length; i++){
+        if (sel.options[i].text === a.getAttribute("data-service")){ sel.selectedIndex = i; break; }
+      }
+      refreshBrief();
+    });
+  });
+
+  $("copy-btn").addEventListener("click", function(){
+    var text = brief();
+    var done = function(msg){ $("copy-status").textContent = msg; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ done("✓ Copied — paste it into an email or message to send your brief."); },
+        function(){ fallback(); }
+      );
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done("✓ Copied — paste it into an email or message to send your brief."); }
+      catch(e){ done("Copy didn't work here — select the brief text above and copy it manually."); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
